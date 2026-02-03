@@ -13,6 +13,7 @@ function generateCard(member) {
   return newDiv;
 }
 
+const containerCard = document.querySelector(".container");
 
 axios
   .get("https://boolean-teachers.github.io/mock/api/members/")
