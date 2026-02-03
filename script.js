@@ -14,4 +14,17 @@ function generateCard(member) {
 }
 
 
+axios
+  .get("https://boolean-teachers.github.io/mock/api/members/")
+  .then((res) => {
+    const teamMember = res.data;
+    console.log(teamMember);
+    for (let i = 0; i < teamMember.length; i++) {
+      containerCard.append(generateCard(teamMember[i]));
+    }
+    generateCard(teamMember);
+  })
+  .catch((error) => {
+    console.error("errore nel recupero dati", error);
+  });
 
